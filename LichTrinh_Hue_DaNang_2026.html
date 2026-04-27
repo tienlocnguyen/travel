@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Lịch Trình Huế – Đà Nẵng 2026</title>
+  <style>
+    @page { size: A4; margin: 9mm 9mm 9mm 9mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 7.8pt; color: #1a1a1a; background: #fff; }
+    .page { width: 192mm; }
+    .page-break { page-break-after: always; }
+
+    h1 { font-size: 11pt; text-align: center; color: #fff; background: #1a3a5c;
+         padding: 2mm 4mm; border-radius: 2mm; margin-bottom: 1.2mm; }
+    .subtitle { text-align: center; font-size: 7.2pt; color: #555; margin-bottom: 2mm; }
+
+    /* ============ MẶT 1: BẢNG DI CHUYỂN ============ */
+    table.move { width: 100%; border-collapse: collapse; font-size: 7.3pt; }
+    table.move th { background: #1a3a5c; color: #fff; padding: 1.2mm 2mm; text-align: center;
+                    font-size: 7.3pt; border: 0.2mm solid #0d2540; }
+    table.move td { padding: 1mm 2mm; vertical-align: top; border: 0.15mm solid #dde3ee; }
+    table.move tr:nth-child(even) td { background: #f5f8ff; }
+
+    .day-badge { display: inline-block; background: #1a3a5c; color: #fff; border-radius: 1.5mm;
+                 padding: 0.4mm 2mm; font-weight: bold; font-size: 7.2pt; white-space: nowrap; }
+    .km   { color: #c0620a; font-weight: bold; }
+    .road { color: #1a3a5c; font-style: italic; font-size: 6.8pt; }
+    .charge-cell { font-size: 7.1pt; line-height: 1.5; }
+    .c-pin  { color: #1565a0; }
+    .c-plug { color: #1e6e3e; font-weight: 600; }
+    .c-stop { color: #5b2780; }
+    .c-addr { color: #333; font-size: 6.7pt; }
+    .section-hdr td { background: #dce8fb !important; font-weight: bold; font-size: 7.6pt;
+                      color: #1a3a5c; text-align: center; padding: 1.1mm;
+                      border: 0.2mm solid #b0c4de; }
+    .legend { display: flex; gap: 4mm; font-size: 6.9pt; color: #555; margin: 1.2mm 0 1.5mm; flex-wrap: wrap; }
+
+    /* ============ MẶT 2: LỊCH ĂN & CHƠI ============ */
+    .days-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+    .day-card { border: 0.3mm solid #dde3ee; border-radius: 2mm; overflow: hidden; }
+    .dc-hdr { color: #fff; padding: 1.2mm 2.5mm; font-weight: bold; font-size: 7.7pt; }
+    .dc-body { padding: 1mm 2mm; }
+    .dc-body ul { list-style: none; }
+    .dc-body li { padding: 0.55mm 0; border-bottom: 0.15mm solid #f0f0f0; font-size: 7.2pt; line-height: 1.35; }
+    .dc-body li:last-child { border-bottom: none; }
+
+    .t-time { color: #5b2780; font-weight: bold; font-size: 6.7pt; min-width: 12mm; display: inline-block; }
+    .t-addr { color: #1565a0; font-size: 6.7pt; display: block; padding-left: 15mm; }
+    .t-note { color: #888; font-style: italic; font-size: 6.7pt; display: block; padding-left: 15mm; }
+
+    .tag { display: inline-block; border-radius: 1mm; padding: 0 1.2mm;
+           font-size: 6.4pt; font-weight: bold; margin-right: 0.8mm; }
+    .tag-eat  { background: #fff3cd; color: #7a5c00; }
+    .tag-see  { background: #d4edda; color: #155724; }
+    .tag-swim { background: #cce5ff; color: #004085; }
+    .tag-shop { background: #f8d7da; color: #721c24; }
+    .tag-eve  { background: #e2d9f3; color: #4b0082; }
+    .tag-free { background: #d1ecf1; color: #0c5460; }
+    .tag-go   { background: #eceff1; color: #455a64; }
+    .tag-A    { background: #bbdefb; color: #0d47a1; }
+    .tag-B    { background: #ffe0b2; color: #e65100; }
+
+    .hdr-day1  { background: #455a64; }
+    .hdr-hue1  { background: #7b1fa2; }
+    .hdr-hue2  { background: #8e0000; }
+    .hdr-road  { background: #00529b; }
+    .hdr-dn1   { background: #0069b4; }
+    .hdr-home  { background: #2e7d32; }
+
+    .tip-box { background: #fffbe6; border: 0.4mm solid #f0c040; border-radius: 2mm;
+               padding: 1.8mm 2.5mm; margin-top: 2mm; font-size: 7.1pt; line-height: 1.5; }
+    .tip-box b { color: #7a5c00; }
+    .footer { text-align: center; font-size: 6.7pt; color: #aaa; margin-top: 2mm;
+              border-top: 0.25mm solid #ddd; padding-top: 1.5mm; }
+
+    @media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     MẶT 1: DI CHUYỂN & SẠC
+     ============================================================ -->
+<div class="page">
+  <h1>🚗 LỊCH DI CHUYỂN &amp; SẠC – HUẾ &amp; ĐÀ NẴNG 2026</h1>
+  <div class="subtitle">2 người lớn + 2 trẻ (7 &amp; 9 tuổi) &nbsp;|&nbsp; VinFast điện · Range ~350km (100%) · <b>Sạc miễn phí</b> &nbsp;|&nbsp; 27/4 – 02/5/2026</div>
+
+  <div class="legend">
+    <span><b class="c-pin">🔋</b> Mức pin</span>
+    <span><b class="c-plug">🔌</b> Trạm sạc</span>
+    <span><b class="c-stop">⏱</b> Mốc giờ</span>
+    <span><span class="road">CT01</span> = Cao tốc Bắc Nam phía Đông</span>
+    <span><span class="road">QL1/QL49</span> = Quốc lộ (không có cao tốc)</span>
+    <span style="color:#8e0000;font-weight:bold">⚠ Xem lịch ăn &amp; chơi ở mặt sau</span>
+  </div>
+
+  <table class="move">
+    <thead>
+      <tr>
+        <th style="width:10%">Ngày</th>
+        <th style="width:26%">Hành trình &amp; đường đi</th>
+        <th style="width:64%">Trạm sạc chi tiết &amp; mốc giờ</th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <tr class="section-hdr"><td colspan="3">━━  ĐOẠN 1 : TRỰC ĐẠI → HUẾ THẲNG  (T2 27/4)  ·  ~600km  ·  2 trạm sạc dọc đường  ━━</td></tr>
+
+      <tr>
+        <td>
+          <span class="day-badge">T2 27/4</span><br>
+          <span style="font-size:6.7pt;color:#555">~600km<br>đến ~13:30</span>
+        </td>
+        <td>
+          <b>Trực Đại → Huế thẳng</b><br>
+          <span class="road">QL21 (15km) → IC Nam Định Bắc → CT01</span><br>
+          <span class="road">CT01: Ninh Bình · Thanh Hóa · Nghệ An</span><br>
+          <span class="road">IC Vinh Nam → QL1 vào TT Vinh (~4km) <b>SẠC #1</b></span><br>
+          <span class="road">CT01 → Hà Tĩnh → hầm Đèo Ngang</span><br>
+          <span class="road">IC ĐH Nam → QL1 (~3km) <b>SẠC #2</b> → CT01</span><br>
+          <span class="road">CT01 → Đông Hà → Cam Lộ–La Sơn → IC Huế Bắc</span><br>
+          <span class="road">QL1 (~5km) vào TT Huế</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-stop">⏱ 5:00 khởi hành · Pin 100% (~350km range)</span><br>
+          <span class="c-pin">🔋 ~220km đến IC Vinh Nam còn ~37%</span><br>
+          <span class="c-plug">🔌 <b>Sạc #1 Vinh → 80%</b> (~50 phút · ăn sáng 7:10–8:05)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast Vincom Vinh – 72 Nguyễn Văn Cừ (16 trụ DC, 24/7)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast AEON Vinh – Đại lộ Lê Nin (gần IC Vinh Nam)</span><br>
+          <span class="c-stop">⏱ ~8:05 xuất phát từ Vinh · Pin 80% (~280km)</span><br>
+          <span class="c-pin">🔋 ~240km đến IC Đồng Hới còn ~11%</span><br>
+          <span class="c-plug">🔌 <b>Sạc #2 Đồng Hới → 80%</b> (~55 phút · ăn trưa 10:45–11:40)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast QB Plaza – 180 Hữu Nghị (12 trụ DC, có TTTM ăn ngay)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast Vincom ĐH – 19 Lý Thường Kiệt</span><br>
+          <span class="c-stop">⏱ ~11:40 xuất phát · Pin 80% (~280km)</span><br>
+          <span class="c-pin">🔋 ~170km đến IC Huế Bắc còn ~51% – không cần sạc thêm</span><br>
+          <span class="c-stop">⏱ ~13:30 vào TT Huế · gửi đồ · <b>khám phá chiều &amp; tối ngay!</b></span><br>
+          <span class="c-plug">🔌 <b>Sạc đêm tại Huế → 80%</b></span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast Vincom Huế – 10 Ngô Quyền (10 trụ DC)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast Trường Tiền Plaza – Lê Lợi (gần sông Hương)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;③ VinFast Big C Huế – Trần Hưng Đạo (12 trụ)</span>
+        </td>
+      </tr>
+
+      <tr class="section-hdr"><td colspan="3">━━  HUẾ – 3 ngày ở lại  (27/4 chiều · 28/4 cả ngày · 29/4 cả ngày)  ━━</td></tr>
+
+      <tr>
+        <td><span class="day-badge">T3 28/4</span><br><span style="font-size:6.7pt;color:#555">Huế ngày 2<br>cả ngày</span></td>
+        <td>
+          <b>Đại Nội + Lăng KĐ + Chùa TM</b><br>
+          <span class="km">~35–45km</span><br>
+          <span class="road">Đại Nội TT · Lăng KĐ ~8km · Chùa TM ~5km</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-pin">🔋 Pin dư dả &gt;60% cả ngày · không cần sạc dọc đường</span><br>
+          <span class="c-plug">🔌 Sạc đêm tại KS → 80%</span>
+        </td>
+      </tr>
+
+      <tr>
+        <td><span class="day-badge">T4 29/4</span><br><span style="font-size:6.7pt;color:#555">Huế ngày 3<br>cả ngày</span></td>
+        <td>
+          <b>Chợ Đông Ba + Lăng TĐ + Biển Thuận An</b><br>
+          <span class="km">~50–60km</span><br>
+          <span class="road">Lăng TĐ ~7km · Biển Thuận An ~15km QL49</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-pin">🔋 Pin dư dả &gt;50% cả ngày · không cần sạc dọc đường</span><br>
+          <span class="c-plug">🔌 Sạc đêm KS → 80% (chuẩn bị đi ĐN sáng mai)</span>
+        </td>
+      </tr>
+
+      <tr class="section-hdr"><td colspan="3">━━  ĐOẠN 2 : HUẾ → ĐÀ NẴNG qua đèo Hải Vân  (T5 30/4)  ·  ~110km  ━━</td></tr>
+
+      <tr>
+        <td>
+          <span class="day-badge">T5 30/4</span><br>
+          <span style="font-size:6.7pt;color:#555">~110km<br>đến ~9:45</span>
+        </td>
+        <td>
+          <b>Huế → Đà Nẵng</b><br>
+          <span class="road">QL1A từ Huế → Lăng Cô (~65km)</span><br>
+          <span class="road">⚠ Không có CT đoạn này (đèo HV)</span><br>
+          <span class="road">Lên đèo Hải Vân cũ (20km) → dừng đỉnh</span><br>
+          <span class="road">Xuống → Hầm HV (~55k) → QL1 → ĐN ~25km</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-stop">⏱ 7:00 xuất phát · Pin 80% (~280km)</span><br>
+          <span class="c-stop">⏱ ~8:00 chân đèo · ~8:40 đỉnh đèo · dừng 20–25 phút · view biển tuyệt đẹp</span><br>
+          <span class="c-pin">🔋 ~9:45 đến Đà Nẵng (~110km từ Huế) còn ~69% – không cần sạc</span><br>
+          <span class="c-plug">🔌 <b>Sạc đêm tại Đà Nẵng → 80%</b></span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast Vincom ĐN – 910A Ngô Quyền (20 trụ, gần biển MK)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast Lotte Mart ĐN – 6 Nại Nam, Q.Hải Châu (16 trụ)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;③ VinFast Big C ĐN – Điện Biên Phủ (16 trụ, rộng)</span>
+        </td>
+      </tr>
+
+      <tr class="section-hdr"><td colspan="3">━━  ĐÀ NẴNG – 2 đêm  (30/4 chiều · 01/5 cả ngày)  ━━</td></tr>
+
+      <tr>
+        <td><span class="day-badge">T6 01/5</span><br><span style="font-size:6.7pt;color:#555">ĐN cả ngày</span></td>
+        <td>
+          <b>ĐN + Hội An hoặc Bà Nà Hills</b><br>
+          <span class="km">~80–100km</span><br>
+          <span class="road">QL14B/QL1 ĐN → Hội An (~30km)</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-pin">🔋 Hội An khứ hồi ~60km · còn &gt;52% OK · không cần sạc dọc đường</span><br>
+          <span class="c-plug">🔌 <b>Sạc đêm → 100%</b> (chuẩn bị chặng về dài 710km)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast Vincom ĐN – 910A Ngô Quyền (DC 60kW, nhanh nhất)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast Hội An – Cửa Đại (sạc trong lúc tham quan Hội An)</span>
+        </td>
+      </tr>
+
+      <tr class="section-hdr"><td colspan="3">━━  ĐOẠN 3 : VỀ THẲNG TRỰC ĐẠI  (T7 02/5)  ·  ~710km  ·  2 trạm sạc  ·  về ~15:30  ━━</td></tr>
+
+      <tr>
+        <td>
+          <span class="day-badge">T7 02/5</span><br>
+          <span style="font-size:6.7pt;color:#555">~710km<br>về ~15:30</span>
+        </td>
+        <td>
+          <b>Đà Nẵng → Trực Đại</b><br>
+          <span class="road">QL1 → Hầm HV (~55k) → Huế (không dừng)</span><br>
+          <span class="road">CT01 La Sơn–Cam Lộ → IC Cam Lộ</span><br>
+          <span class="road">Thành cổ QT (20') · Cầu Hiền Lương (10')</span><br>
+          <span class="road">CT01 → IC Đồng Hới → <b>SẠC #1</b></span><br>
+          <span class="road">CT01 → IC Vinh Nam → <b>SẠC #2</b></span><br>
+          <span class="road">CT01 → Ninh Bình → IC NĐ Bắc → QL21 → Trực Đại</span>
+        </td>
+        <td class="charge-cell">
+          <span class="c-stop">⏱ 5:00 xuất phát · Pin 100% (~350km)</span><br>
+          <span class="c-stop">⏱ ~5:30 qua hầm HV · ~7:00 qua Huế · ~7:45 IC Cam Lộ</span><br>
+          <span class="c-stop">⏱ ~7:50 Thành cổ Quảng Trị (dừng 20') · ~8:30 Cầu Hiền Lương (10')</span><br>
+          <span class="c-pin">🔋 ~9:05 IC Đồng Hới còn ~20%</span><br>
+          <span class="c-plug">🔌 <b>Sạc #1 Đồng Hới → 80%</b> (~55 phút · ăn sáng &amp; mua quà 9:05–10:00)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast QB Plaza – 180 Hữu Nghị (12 trụ DC · TTTM · quán ăn ngay cạnh)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast Vincom ĐH – 19 Lý Thường Kiệt</span><br>
+          <span class="c-stop">⏱ ~10:00 xuất phát từ Đồng Hới</span><br>
+          <span class="c-pin">🔋 ~12:10 IC Vinh Nam (~210km từ ĐH) còn ~20%</span><br>
+          <span class="c-plug">🔌 <b>Sạc #2 Vinh → 80%</b> (~50 phút · ăn trưa 12:10–13:00)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;① VinFast Vincom Vinh – 72 Nguyễn Văn Cừ (16 trụ, nhanh nhất)</span><br>
+          <span class="c-addr">&nbsp;&nbsp;&nbsp;② VinFast AEON Vinh – Đại lộ Lê Nin (ngay cạnh IC Vinh Nam)</span><br>
+          <span class="c-stop">⏱ ~13:00 xuất phát từ Vinh</span><br>
+          <span class="c-pin">🔋 ~15:10–15:30 Trực Đại còn ~17% ✅ – về nhà sạc luôn! 🏠</span>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+
+  <div class="footer">
+    Mặt 1 / 2 &nbsp;—&nbsp; Lịch ăn &amp; chơi chi tiết ở mặt sau &nbsp;|&nbsp;
+    CT01 = Cao tốc Bắc Nam phía Đông &nbsp;|&nbsp; QL1 = Quốc lộ 1 &nbsp;|&nbsp;
+    6 ngày 5 đêm : 27/4 – 02/5/2026
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ============================================================
+     MẶT 2: LỊCH ĂN & CHƠI THEO NGÀY
+     ============================================================ -->
+<div class="page">
+  <h1>🗓️ LỊCH ĂN &amp; CHƠI CHI TIẾT – HUẾ &amp; ĐÀ NẴNG 2026</h1>
+  <div class="subtitle">
+    <span style="background:#fff3cd;padding:0.4mm 1.6mm;border-radius:1mm;color:#7a5c00;font-weight:bold">⭐ Ăn đặc sản</span>&nbsp;
+    <span style="background:#d4edda;padding:0.4mm 1.6mm;border-radius:1mm;color:#155724;font-weight:bold">🏛 Tham quan</span>&nbsp;
+    <span style="background:#cce5ff;padding:0.4mm 1.6mm;border-radius:1mm;color:#004085;font-weight:bold">🏖 Biển</span>&nbsp;
+    <span style="background:#f8d7da;padding:0.4mm 1.6mm;border-radius:1mm;color:#721c24;font-weight:bold">🛍 Mua quà</span>&nbsp;
+    <span style="background:#e2d9f3;padding:0.4mm 1.6mm;border-radius:1mm;color:#4b0082;font-weight:bold">🌙 Tối/Show</span>&nbsp;
+    <span style="background:#d1ecf1;padding:0.4mm 1.6mm;border-radius:1mm;color:#0c5460;font-weight:bold">🆓 Miễn phí</span>
+    &nbsp;— <i style="font-size:6.9pt;color:#888">Giờ là tham khảo, linh hoạt theo thực tế</i>
+  </div>
+
+  <div class="days-grid">
+
+    <!-- ===== T2 27/4 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-day1">T2 27/4 &nbsp;—&nbsp; Di chuyển + Huế chiều &amp; tối (đến ~13:30)</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">7:10–8:05</span><span class="tag tag-eat">⭐</span><b>Ăn sáng tại Vinh – bún bò / cháo lươn NA</b>
+          <span class="t-addr">Vincom Vinh – 72 Nguyễn Văn Cừ (trong lúc sạc ~50 phút)</span></li>
+        <li><span class="t-time">10:45–11:40</span><span class="tag tag-eat">⭐</span><b>Ăn trưa tại Đồng Hới – bánh canh cá lóc</b>
+          <span class="t-note">Đặc sản số 1 QB · nước dùng ngọt từ cá · thêm chả giò hành phi</span>
+          <span class="t-addr">Quán Bà Thiếu – 10 Nguyễn Đình Chiểu</span></li>
+        <li><span class="t-time">~13:30</span><span class="tag tag-free">🆓</span><b>Đến Huế – dạo bờ sông Hương</b>
+          <span class="t-note">Cầu Trường Tiền · Cầu Phú Xuân · chụp ảnh · bờ sông mát mẻ buổi chiều</span></li>
+        <li><span class="t-time">~15:00</span><span class="tag tag-eat">⭐</span><b>Bún bò Huế</b> – nước đỏ sả ruốc, đậm vị đặc trưng
+          <span class="t-addr">O Hồng – 17 Lý Thường Kiệt &nbsp;|&nbsp; Bà Đỏ – 22 Nguyễn Bỉnh Khiêm</span></li>
+        <li><span class="t-time">~17:00</span><span class="tag tag-eat">⭐</span><b>Set bánh Huế nhỏ</b> – bèo · nậm · lọc · ướt nhân tôm (~45k/set)
+          <span class="t-addr">Quán O Mệ – 57 Nguyễn Bỉnh Khiêm</span></li>
+        <li><span class="t-time">Tối</span><span class="tag tag-eat">⭐</span><b>Chè Huế tổng hợp</b> – thử 3–4 chén nhỏ ~15k/chén
+          <span class="t-addr">Chè Kiệt 15 – 46 Trương Định</span></li>
+        <li><span class="t-time">Tối</span><span class="tag tag-eve">🌙</span><b>Phố đi bộ Nguyễn Đình Chiểu</b> – kem, nước mía, trẻ thích!</li>
+      </ul></div>
+    </div>
+
+    <!-- ===== T3 28/4 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-hue1">T3 28/4 &nbsp;—&nbsp; Huế: Đại Nội · Lăng Khải Định · Chùa Thiên Mụ</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">7:00</span><span class="tag tag-eat">⭐</span><b>Bánh cuốn tôm thịt Phú Cam</b> – không mộc nhĩ, khác miền Bắc
+          <span class="t-addr">2 đường Phú Cam (cạnh nhà thờ Phú Cam)</span></li>
+        <li><span class="t-time">8:30–11:30</span><span class="tag tag-see">🏛</span><b>Đại Nội Huế</b> – Kinh thành · Ngọ Môn · Điện Thái Hòa
+          <span class="t-note">NL 200k · TE &lt;7t miễn phí · nên thuê xe điện đi trong khuôn viên</span></li>
+        <li><span class="t-time">12:00</span><span class="tag tag-eat">⭐</span><b>Cơm hến Cồn Hến</b> – cơm nguội + hến xào + rau sống + mắm ruốc
+          <span class="t-addr">Quán Bà Cam – 48 Trương Định</span></li>
+        <li><span class="t-time">14:00</span><span class="tag tag-see">🏛</span><b>Lăng Khải Định</b> – kiến trúc mosaic khảm sứ độc đáo
+          <span class="t-note">NL 150k · leo ~37 bậc thang · 30–45 phút</span></li>
+        <li><span class="t-time">15:30</span><span class="tag tag-free">🆓</span><b>Chùa Thiên Mụ</b> – biểu tượng Huế, bờ sông Hương · miễn phí</li>
+        <li><span class="t-time">17:00</span><span class="tag tag-eat">⭐</span><b>Nem lụi sông Hương</b> – thịt nướng sả, cuốn bánh tráng, mắm nêm
+          <span class="t-addr">Quán bờ sông Hương – gần cầu Gia Hội</span></li>
+        <li><span class="t-time">19:00</span><span class="tag tag-eat">⭐</span><b>Cơm Âm Phủ</b> – 8–10 món nhỏ bày đĩa, rất đa dạng
+          <span class="t-addr">Cơm Âm Phủ – đường Nguyễn Bỉnh Khiêm</span></li>
+        <li><span class="t-time">19:30</span><span class="tag tag-eve">🌙</span><b>Ca Huế trên sông Hương</b> 19:30–21:00
+          <span class="t-note">NL 250k · TE 150k · <b>đặt trước Zalo/ĐT – dịp lễ hết chỗ rất nhanh!</b></span></li>
+      </ul></div>
+    </div>
+
+    <!-- ===== T4 29/4 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-hue2">T4 29/4 &nbsp;—&nbsp; Huế: Chợ Đông Ba · Lăng Tự Đức · Biển Thuận An</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">7:00</span><span class="tag tag-eat">⭐</span><b>Bún bò Huế tại chợ Đông Ba</b>
+          <span class="t-addr">Hoa Đông Ba – cổng chợ Đông Ba, đường Trần Hưng Đạo</span></li>
+        <li><span class="t-time">8:00–9:30</span><span class="tag tag-shop">🛍</span><b>Chợ Đông Ba</b> – mè xửng · tôm chua · nón lá · đặc sản Huế làm quà
+          <span class="t-addr">Cổng chợ Đông Ba – Trần Hưng Đạo</span></li>
+        <li><span class="t-time">10:00</span><span class="tag tag-see">🏛</span><b>Lăng Tự Đức</b> – lăng đẹp nhất Huế · hồ sen · cảnh thơ mộng
+          <span class="t-note">NL 150k · ~7km từ TT · nên đi sớm tránh nắng</span></li>
+        <li><span class="t-time">12:30</span><span class="tag tag-eat">⭐</span><b>Bún thịt nướng Huế</b> – bún khô, thịt vươn sả, chả nem
+          <span class="t-addr">Quán Bà Ngọ – 14 Nguyễn Bỉnh Khiêm</span></li>
+        <li><span class="t-time">14:00–17:00</span><span class="tag tag-swim">🏖</span><b>Biển Thuận An</b> – bãi gần TT Huế nhất (~15km) · sóng nhẹ · trẻ chơi được
+          <span class="t-addr">QL49 hướng Cảng Thuận An · có bãi xe, hàng quán ven biển</span></li>
+        <li><span class="t-time">19:00</span><span class="tag tag-eat">⭐</span><b>Bánh xèo Huế + nem lụi</b>
+          <span class="t-addr">Bánh xèo Hẻm 8 – 9 Phạm Hồng Thái</span></li>
+      </ul></div>
+    </div>
+
+    <!-- ===== T5 30/4 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-road">T5 30/4 &nbsp;—&nbsp; Đèo Hải Vân → Đà Nẵng (đến ~9:45) + cả chiều</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">7:00</span><span class="tag tag-eat">⭐</span><b>Bún bò lấy đi trước khi rời Huế</b>
+          <span class="t-addr">Bất kỳ quán bún bò gần KS – gói mang theo</span></li>
+        <li><span class="t-time">8:40</span><span class="tag tag-free">🆓</span><b>Đỉnh đèo Hải Vân</b> – dừng 20–25 phút · view biển Lăng Cô + ĐN
+          <span class="t-note">Đi đường đèo cũ lên · xuống qua Hầm HV (~55k/chiều)</span></li>
+        <li><span class="t-time">~11:00</span><span class="tag tag-eat">⭐</span><b>Mì Quảng</b> – nước sệt, tôm thịt, bánh tráng nướng, rau sống
+          <span class="t-addr">Mì Quảng 1A – 1A Hải Phòng (nổi tiếng nhất ĐN)</span></li>
+        <li><span class="t-time">14:00</span><span class="tag tag-swim">🏖</span><b>Biển Mỹ Khê</b> – bãi đẹp, sóng vừa, trẻ chơi được</li>
+        <li><span class="t-time">18:00</span><span class="tag tag-eat">⭐</span><b>Bún chả cá Đà Nẵng</b> – chả cá thác lác, nước trong, bún tươi
+          <span class="t-addr">Quán 109 – 109 Nguyễn Chí Thanh</span></li>
+        <li><span class="t-time">Tối</span><span class="tag tag-free">🆓</span><b>Cầu Rồng + bờ sông Hàn</b> – dạo buổi tối</li>
+        <li><span class="t-time">Tối</span><span class="tag tag-eat">⭐</span><b>Bánh tráng cuốn thịt heo Đà Nẵng</b>
+          <span class="t-addr">Phố Hoàng Diệu (khu ẩm thực Hải Châu)</span></li>
+      </ul></div>
+    </div>
+
+    <!-- ===== T6 01/5 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-dn1">T6 01/5 &nbsp;—&nbsp; Đà Nẵng: Chọn Bà Nà Hills hoặc Hội An</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">7:00</span><span class="tag tag-eat">⭐</span><b>Bánh mì Bà Lan</b> – nổi tiếng nhất ĐN, đến trước 8h kẻo hết
+          <span class="t-addr">167 Nguyễn Chí Thanh, Q.Hải Châu</span></li>
+        <li style="background:#e8f4ff;"><span class="t-time">8:00</span><span class="tag tag-A">CHỌN A</span><b>Bà Nà Hills + Cầu Vàng</b> – cáp treo dài nhất TG, trẻ rất thích!
+          <span class="t-note">NL 750k · TE 600k · <b>đặt vé online trước</b> · đến cổng lúc 8h tránh chờ</span></li>
+        <li style="background:#fff3e0;"><span class="t-time">8:00</span><span class="tag tag-B">CHỌN B</span><b>Phố cổ Hội An</b> (~30km từ ĐN) – vé 120k/NL
+          <span class="t-note">Cao lầu (26 Thái Phiên) · Bánh mì Phượng (2B Phan Châu Trinh) · White Rose (533 HBT)</span></li>
+        <li><span class="t-time">Chiều</span><span class="tag tag-eat">⭐</span><b>Bánh xèo to Đà Nẵng</b> – 1 cái to ăn được 2 người · cuốn rau
+          <span class="t-addr">Phố Hoàng Diệu &amp; đường 2/9</span></li>
+        <li><span class="t-time">Chiều</span><span class="tag tag-see">🏛</span><b>Ngũ Hành Sơn</b> – leo núi, hang động · 40k/NL · cách ĐN ~10km</li>
+        <li><span class="t-time">Chiều</span><span class="tag tag-shop">🛍</span><b>Chợ Hàn / Chợ Cồn</b> – đặc sản biển khô, mắm nêm, quà lưu niệm</li>
+        <li><span class="t-time">Tối CN</span><span class="tag tag-eve">🌙</span><b>Cầu Rồng phun lửa &amp; nước</b> – <b>T7 &amp; CN 21:00</b>
+          <span class="t-note">01/5 là T6 – không có show · xem tối 30/4 (CN) nếu muốn</span></li>
+      </ul></div>
+    </div>
+
+    <!-- ===== T7 02/5 ===== -->
+    <div class="day-card">
+      <div class="dc-hdr hdr-home">T7 02/5 &nbsp;—&nbsp; Về nhà · dừng Đồng Hới (9:05) + Vinh (12:10)</div>
+      <div class="dc-body"><ul>
+        <li><span class="t-time">5:00</span><span class="tag tag-go">🚗</span><b>Xuất phát sớm</b> – tránh kẹt xe ngày cuối nghỉ lễ</li>
+        <li><span class="t-time">7:50</span><span class="tag tag-free">🆓</span><b>Thành cổ Quảng Trị</b> – dừng 20 phút · di tích lịch sử</li>
+        <li><span class="t-time">8:30</span><span class="tag tag-free">🆓</span><b>Cầu Hiền Lương + vĩ tuyến 17</b> – dừng 10 phút · chụp ảnh</li>
+        <li><span class="t-time">9:05–10:00</span><span class="tag tag-eat">⭐</span><b>Ăn sáng Đồng Hới – bánh canh cá lóc lần 2!</b>
+          <span class="t-addr">Quán gần QB Plaza – 180 Hữu Nghị (ăn trong lúc sạc ~55 phút)</span></li>
+        <li><span class="t-time">9:05–10:00</span><span class="tag tag-shop">🛍</span><b>Mua quà Đồng Hới</b> – chả ĐH · kẹo Cu Đơ Hà Tĩnh
+          <span class="t-addr">TTTM QB Plaza – ngay cạnh trạm sạc VinFast</span></li>
+        <li><span class="t-time">12:10–13:00</span><span class="tag tag-eat">⭐</span><b>Ăn trưa tại Vinh – bún bò / cháo lươn Nghệ An</b>
+          <span class="t-addr">Gần Vincom Vinh / AEON Vinh (ăn trong lúc sạc ~50 phút)</span></li>
+        <li><span class="t-time">~15:30</span><span class="tag tag-free">🏠</span><b>Về đến Trực Đại</b> – pin ~17% · cắm sạc ngay!
+          <span class="t-note">Tổng: ~710km · 2 lần sạc · an toàn &amp; đúng giờ ✅</span></li>
+      </ul></div>
+    </div>
+
+  </div>
+
+  <div class="tip-box">
+    <b>💡 MẸO QUAN TRỌNG:</b> &nbsp;
+    ✔ <b>Đặt KS Huế &amp; ĐN ngay hôm nay</b> – dịp 30/4 giá tăng gấp đôi, hết phòng sớm &nbsp;|&nbsp;
+    ✔ Ca Huế: đặt trước Zalo/ĐT – hết chỗ rất nhanh &nbsp;|&nbsp;
+    ✔ Bà Nà Hills: đặt vé online, đến cổng 8:00 tránh chờ cáp treo &nbsp;|&nbsp;
+    ✔ <b>Thuốc say xe 30 phút trước</b> khi lên đèo Hải Vân &nbsp;|&nbsp;
+    ✔ Hội An dịp lễ rất đông – đi ban ngày, tránh tối &nbsp;|&nbsp;
+    ✔ Sạc đêm trước ngày đi dài (27/4 &amp; 02/5) để có 80–100% lúc khởi hành
+  </div>
+
+  <div class="footer">
+    Mặt 2 / 2 &nbsp;—&nbsp; Chúc cả nhà du lịch vui vẻ, an toàn! 🌟 &nbsp;|&nbsp; 6 ngày 5 đêm : 27/4 – 02/5/2026
+  </div>
+</div>
+
+</body>
+</html>

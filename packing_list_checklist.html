@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Checklist Du Lịch Gia Đình</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 11mm 11mm 11mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', 'Arial', sans-serif;
+      font-size: 8.5pt;
+      color: #222;
+      background: #fff;
+    }
+    .page {
+      width: 188mm;
+    }
+    .page-break { page-break-after: always; }
+    h1 {
+      font-size: 12.5pt;
+      text-align: center;
+      color: #1a3a5c;
+      border-bottom: 2px solid #1a3a5c;
+      padding-bottom: 2mm;
+      margin-bottom: 1.5mm;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 7.8pt;
+      color: #555;
+      margin-bottom: 3.5mm;
+    }
+    .trip-info {
+      display: flex;
+      justify-content: center;
+      gap: 8mm;
+      font-size: 7.8pt;
+      margin-bottom: 4mm;
+      color: #333;
+    }
+    .trip-info span { border-bottom: 0.5mm solid #aaa; padding-bottom: 0.5mm; }
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+    }
+    .section { margin-bottom: 3.5mm; }
+    .section h2 {
+      font-size: 8.5pt;
+      font-weight: bold;
+      color: #fff;
+      padding: 1.2mm 3mm;
+      border-radius: 1.5mm;
+      margin-bottom: 1.5mm;
+      letter-spacing: 0.02em;
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+      display: flex;
+      align-items: flex-start;
+      padding: 0.8mm 1mm;
+      border-bottom: 0.25mm solid #ececec;
+      line-height: 1.3;
+      gap: 1.8mm;
+    }
+    li:last-child { border-bottom: none; }
+    .cb {
+      display: inline-block;
+      width: 3.2mm;
+      height: 3.2mm;
+      min-width: 3.2mm;
+      border: 0.4mm solid #666;
+      border-radius: 0.5mm;
+      margin-top: 0.6mm;
+    }
+    .qty  { color: #b03030; font-weight: bold; }
+    .note { color: #888; font-style: italic; font-size: 7.5pt; }
+    .warn { color: #c0392b; font-weight: bold; }
+
+    /* Section colors */
+    .s-doc    h2 { background: #1a4f8a; }
+    .s-cloth  h2 { background: #1e6e3e; }
+    .s-hygiene h2 { background: #5b2780; }
+    .s-med    h2 { background: #b03030; }
+    .s-kids   h2 { background: #c0620a; }
+    .s-tech   h2 { background: #1565a0; }
+    .s-misc   h2 { background: #546e7a; }
+    .s-food   h2 { background: #00695c; }
+    .s-note   h2 { background: #444; }
+
+    .notes-box {
+      min-height: 26mm;
+      border: 0.3mm solid #ccc;
+      border-radius: 2mm;
+      padding: 2mm;
+      margin-top: 1mm;
+      background: #fafafa;
+    }
+    .note-line {
+      border-bottom: 0.3mm solid #ddd;
+      height: 5.2mm;
+    }
+    .footer {
+      text-align: center;
+      font-size: 7.2pt;
+      color: #aaa;
+      margin-top: 3mm;
+      border-top: 0.25mm solid #ddd;
+      padding-top: 2mm;
+    }
+
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== MẶT 1 ===== -->
+<div class="page">
+  <h1>🌴 CHECKLIST DU LỊCH GIA ĐÌNH</h1>
+  <div class="subtitle">2 người lớn &nbsp;+&nbsp; 2 trẻ (7 & 9 tuổi)</div>
+  <div class="trip-info">
+    <span>Ngày đi: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>Điểm đến: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+    <span>Số ngày: &nbsp;&nbsp;&nbsp;&nbsp;</span>
+  </div>
+
+  <div class="columns">
+    <!-- Cột trái -->
+    <div>
+      <div class="section s-cloth">
+        <h2>👕 QUẦN ÁO &amp; GIÀY DÉP</h2>
+        <ul>
+          <li><span class="cb"></span> QA người lớn <span class="qty">(3–4 bộ/người)</span></li>
+          <li><span class="cb"></span> QA trẻ em <span class="qty">(4–5 bộ/bé)</span></li>
+          <li><span class="cb"></span> QA dự phòng bé <span class="qty">(+2 bộ)</span></li>
+          <li><span class="cb"></span> Đồ ngủ <span class="qty">×4</span></li>
+          <li><span class="cb"></span> Đồ bơi <span class="note">(nếu có bể/biển)</span></li>
+          <li><span class="cb"></span> Áo khoác / áo mưa nhẹ <span class="qty">×4</span></li>
+          <li><span class="cb"></span> Giày thể thao <span class="qty">×4 đôi</span></li>
+          <li><span class="cb"></span> Dép / sandal <span class="qty">×4 đôi</span></li>
+          <li><span class="cb"></span> Mũ nón chống nắng <span class="qty">×4</span></li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+
+      <div class="section s-hygiene">
+        <h2>🧴 VỆ SINH CÁ NHÂN</h2>
+        <ul>
+          <li><span class="cb"></span> Bàn chải + kem đánh răng <span class="qty">×4</span></li>
+          <li><span class="cb"></span> Sữa tắm / dầu gội <span class="note">(nhỏ)</span></li>
+          <li><span class="cb"></span> Dưỡng da / chăm sóc da</li>
+          <li><span class="cb"></span> Khăn mặt / khăn tắm</li>
+          <li><span class="cb"></span> Giấy ướt / khăn giấy</li>
+          <li><span class="cb"></span> Dao cạo / đồ trang điểm</li>
+          <li><span class="cb"></span> Băng vệ sinh <span class="note">(nếu cần)</span></li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cột phải -->
+    <div>
+      <div class="section s-med">
+        <h2>💊 THUỐC &amp; Y TẾ</h2>
+        <ul>
+          <li><span class="cb"></span> Thuốc hạ sốt người lớn</li>
+          <li><span class="cb"></span> Thuốc hạ sốt trẻ em <span class="note">(theo cân nặng)</span></li>
+          <li><span class="cb"></span> Thuốc tiêu chảy / đau bụng</li>
+          <li><span class="cb"></span> Men tiêu hoá</li>
+          <li><span class="cb"></span> <span class="warn">⚠ Thuốc say xe</span> <span class="note">(rất cần cho bé!)</span></li>
+          <li><span class="cb"></span> Oresol / bù điện giải</li>
+          <li><span class="cb"></span> Băng gạc / cồn / cao dán</li>
+          <li><span class="cb"></span> Thuốc dị ứng</li>
+          <li><span class="cb"></span> Kem chống muỗi <span class="qty">×1</span></li>
+          <li><span class="cb"></span> Kem chống nắng SPF50+ <span class="qty">×1</span></li>
+          <li><span class="cb"></span> Thuốc bệnh nền <span class="note">(nếu có)</span></li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+
+      <div class="section s-kids">
+        <h2>🧒 ĐỒ DÙNG CHO TRẺ</h2>
+        <ul>
+          <li><span class="cb"></span> Ba lô nhỏ <span class="qty">×2 bé</span></li>
+          <li><span class="cb"></span> Đồ chơi nhỏ / sách</li>
+          <li><span class="cb"></span> Tablet / thiết bị giải trí <span class="qty">×2</span></li>
+          <li><span class="cb"></span> Tai nghe trẻ em <span class="qty">×2</span></li>
+          <li><span class="cb"></span> Bình nước cá nhân <span class="qty">×2</span></li>
+          <li><span class="cb"></span> Gối kê cổ <span class="note">(đi xa)</span></li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Mặt 1 / 2 &nbsp;—&nbsp; Xem tiếp mặt sau</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ===== MẶT 2 ===== -->
+<div class="page">
+  <h1>🌴 CHECKLIST DU LỊCH GIA ĐÌNH (tiếp theo)</h1>
+  <div class="subtitle">2 người lớn &nbsp;+&nbsp; 2 trẻ (7 &amp; 9 tuổi)</div>
+
+  <div class="columns">
+    <!-- Cột trái -->
+    <div>
+      <div class="section s-food">
+        <h2>🍱 ĐỒ ĂN / UỐNG CHUẨN BỊ SẴN</h2>
+        <ul>
+          <li><span class="cb"></span> Nước uống đóng chai <span class="note">(đủ trên đường)</span></li>
+          <li><span class="cb"></span> Bình giữ nhiệt <span class="qty">×1–2</span></li>
+          <li><span class="cb"></span> Bánh quy / bánh mì khô</li>
+          <li><span class="cb"></span> Snack / bim bim cho trẻ</li>
+          <li><span class="cb"></span> Mì tôm / cháo ăn liền</li>
+          <li><span class="cb"></span> Hoa quả sấy / trái cây tươi</li>
+          <li><span class="cb"></span> <span class="warn">Kẹo gừng</span> <span class="note">(giảm say xe cho bé)</span></li>
+          <li><span class="cb"></span> Sữa hộp / sữa bột <span class="note">(nếu bé cần)</span></li>
+          <li><span class="cb"></span> Cốc / bát / muỗng dùng 1 lần</li>
+          <li><span class="cb"></span> Túi zip đựng / bảo quản thức ăn</li>
+          <li><span class="cb"></span> Khăn ướt lau tay khi ăn</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+
+      <div class="section s-misc">
+        <h2>🎒 LINH TINH</h2>
+        <ul>
+          <li><span class="cb"></span> Túi đựng đồ bẩn <span class="qty">×1–2</span></li>
+          <li><span class="cb"></span> Ô / dù gọn nhẹ</li>
+          <li><span class="cb"></span> Túi mua sắm gấp gọn</li>
+          <li><span class="cb"></span> Khóa hành lý</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Cột phải -->
+    <div>
+      <div class="section s-tech">
+        <h2>🔌 ĐIỆN TỬ &amp; TIỆN ÍCH</h2>
+        <ul>
+          <li><span class="cb"></span> Điện thoại + cáp sạc <span class="qty">×2</span></li>
+          <li><span class="cb"></span> Sạc dự phòng (powerbank) <span class="qty">×1–2</span></li>
+          <li><span class="cb"></span> Cáp sạc tablet</li>
+          <li><span class="cb"></span> Tai nghe người lớn</li>
+          <li><span class="cb"></span> Máy ảnh <span class="note">(tùy chọn)</span></li>
+          <li><span class="cb"></span> ______________________________</li>
+          <li><span class="cb"></span> ______________________________</li>
+        </ul>
+      </div>
+
+      <div class="section s-note">
+        <h2>📝 GHI CHÚ &amp; VIỆC CẦN LÀM</h2>
+        <div class="notes-box">
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+          <div class="note-line"></div>
+        </div>
+      </div>
+
+      <div class="section" style="margin-top:3mm; background:#fffbe6; border:0.4mm solid #f0c040; border-radius:2mm; padding:2.5mm;">
+        <div style="font-weight:bold; font-size:8pt; color:#7a5c00; margin-bottom:2mm;">💡 NHẮC NHỞ QUAN TRỌNG</div>
+        <ul style="font-size:7.8pt; color:#555;">
+          <li style="border:none; padding:0.6mm 0;">✔ Cho bé uống thuốc say xe <b>trước khi xuất phát 30 phút</b></li>
+          <li style="border:none; padding:0.6mm 0;">✔ Lưu số KS &amp; số khẩn cấp vào điện thoại</li>
+          <li style="border:none; padding:0.6mm 0;">✔ Kiểm tra phòng trước khi trả phòng</li>
+          <li style="border:none; padding:0.6mm 0;">✔ Sạc đầy tất cả thiết bị đêm trước khi đi</li>
+          <li style="border:none; padding:0.6mm 0;">✔ Để bé tự check ba lô → tạo thói quen tự quản lý</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">Mặt 2 / 2 &nbsp;—&nbsp; Chúc cả nhà có chuyến du lịch vui vẻ và an toàn! 🌟</div>
+</div>
+
+</body>
+</html>
